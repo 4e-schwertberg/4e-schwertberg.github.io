@@ -21,7 +21,9 @@ Die Anmeldung dauert etwa zehn Minuten. Prüfen Sie vorher, ob diese Punkte auf 
 
 <a class="btn btn-4egreen" href="/aufnahmeantrag/">Online-Antrag ausfüllen</a>
 
-Sie füllen lieber Papier aus? Drucken Sie das passende Formular aus – [{{ site.data.config4e.form_buyer.text }}]({{ site.data.config4e.form_buyer.url }}){: download="{{ site.data.config4e.form_buyer.download }}"} oder [{{ site.data.config4e.form_buyer_seller_url.text }}]({{ site.data.config4e.form_buyer_seller_url.url }}){: download="{{ site.data.config4e.form_buyer_seller_url.download }}"} – und dazu das [{{ site.data.config4e.form_sepa.text }}]({{ site.data.config4e.form_sepa.url }}){: download="{{ site.data.config4e.form_sepa.download }}"}. Füllen Sie beide aus und unterschreiben Sie beide.
+Sie füllen lieber Papier aus? Drucken Sie das [{{ site.data.config4e.form_buyer.text }}]({{ site.data.config4e.form_buyer.url }}){: download="{{ site.data.config4e.form_buyer.download }}"} aus. Wenn Sie auch Strom einspeisen, füllen Sie zusätzlich das [{{ site.data.config4e.form_buyer_seller_url.text }}]({{ site.data.config4e.form_buyer_seller_url.url }}){: download="{{ site.data.config4e.form_buyer_seller_url.download }}"} aus. Das SEPA-Lastschriftmandat ist im Formular enthalten.
+
+Bitte lesen Sie vor der Unterschrift die [{{ site.data.config4e.alb.text }}]({{ site.data.config4e.alb.url }}), das [{{ site.data.config4e.preisblatt.text }}]({{ site.data.config4e.preisblatt.url }}), das [{{ site.data.config4e.infoblatt.text }}]({{ site.data.config4e.infoblatt.url }}) und die [Vereinsstatuten]({{ site.data.config4e.statuten.url }}). Mit dem Antrag bestätigen Sie, dass Sie diese Unterlagen erhalten haben.
 
 > Bitte schicken Sie Ihre Anmeldung nur an **[{{ site.data.config4e.contact.mailRegister }}](mailto:{{ site.data.config4e.contact.mailRegister }})**. An andere Adressen kann sie verloren gehen.
 {: .prompt-info }
@@ -33,7 +35,7 @@ Sie füllen lieber Papier aus? Drucken Sie das passende Formular aus – [{{ sit
 
 ## So geht es nach dem Antrag weiter
 
-1. **Antrag senden:** Unterschreiben Sie den Aufnahmeantrag und das SEPA-Lastschriftmandat. Schicken Sie beides per E-Mail an **[{{ site.data.config4e.contact.mailRegister }}](mailto:{{ site.data.config4e.contact.mailRegister }})** oder werfen Sie es in unseren Briefkasten ({{ site.data.config4e.contact.street }}, {{ site.data.config4e.contact.zip }} {{ site.data.config4e.contact.town }}). Mit dem Online-Antrag erhalten Sie beide Dokumente als PDF. Beim Papierformular drucken Sie das SEPA-Lastschriftmandat zusätzlich aus (siehe oben).
+1. **Antrag senden:** Unterschreiben Sie den Aufnahmeantrag auf Seite 2 zweimal: beim SEPA-Lastschriftmandat (als Kontoinhaber:in) und unten als Antragsteller:in. Schicken Sie ihn per E-Mail an **[{{ site.data.config4e.contact.mailRegister }}](mailto:{{ site.data.config4e.contact.mailRegister }})** oder werfen Sie ihn in unseren Briefkasten ({{ site.data.config4e.contact.street }}, {{ site.data.config4e.contact.zip }} {{ site.data.config4e.contact.town }}).
 2. **Viertelstundenwerte aktivieren:** Melden Sie sich im [Kundenportal der Linz Netz](https://www.linznetz.at/) an und aktivieren Sie unter „Online-Services – Meine Verbräuche“ die Viertelstundenwerte. Das können Sie schon erledigen, während wir Ihren Antrag prüfen.
 3. **Wir prüfen Ihren Antrag** und melden uns per E-Mail.
 4. **Vollmacht erteilen:** Sobald Ihr Zählpunkt der Gemeinschaft zugeordnet ist, bekommen Sie eine E-Mail. Stimmen Sie darin zu, dass die Linz Netz GmbH Ihre Viertelstundenwerte an uns und unseren Abrechnungsdienstleister weitergibt. <i class="fas fa-exclamation-circle"></i> Erst ab dieser Zustimmung wird abgerechnet.
@@ -60,6 +62,10 @@ Teilnahmefaktor
 
 Vollmacht
 : Ihre Zustimmung, dass die Linz Netz GmbH Ihre Viertelstundenwerte an uns und unseren Abrechnungsdienstleister weitergibt. Ohne diese Zustimmung können wir nicht abrechnen.
+
+## Schon Mitglied? Bankverbindung ändern
+
+Füllen Sie das [{{ site.data.config4e.form_sepa.text }}]({{ site.data.config4e.form_sepa.url }}){: download="{{ site.data.config4e.form_sepa.download }}"} aus und kreuzen Sie "Änderung der Bankverbindung" an. Die Kontoinhaberin bzw. der Kontoinhaber unterschreibt es. Schicken Sie es per E-Mail (Scan oder Foto) an {{ site.data.config4e.contact.mailInfo }} oder per Post an {{ site.data.config4e.contact.street }}, {{ site.data.config4e.contact.zip }} {{ site.data.config4e.contact.town }}. Bitte rechtzeitig, bevor Sie Ihr altes Konto auflösen.
 
 ## Sie brauchen Hilfe?
 Rufen Sie uns an oder schreiben Sie uns:

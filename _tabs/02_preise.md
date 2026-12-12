@@ -25,6 +25,15 @@ Abnahmetarif (Sie beziehen Strom aus der Gemeinschaft)
 
 Diese Tarife gelten seit {{ costs.price_last_change }}.
 
+## Preisblatt, Lieferbedingungen und Informationsblatt {#unterlagen}
+
+Verbindlich sind das Preisblatt und die Allgemeinen Lieferbedingungen (ALB) in der jeweils gültigen Fassung. Das Informationsblatt fasst die wichtigsten Vertragsinhalte zusammen.
+
+- [{{ site.data.config4e.preisblatt.text }}]({{ site.data.config4e.preisblatt.url }}){: download="{{ site.data.config4e.preisblatt.download }}"}
+- [{{ site.data.config4e.alb.text }}]({{ site.data.config4e.alb.url }}){: download="{{ site.data.config4e.alb.download }}"}
+- [{{ site.data.config4e.infoblatt.text }}]({{ site.data.config4e.infoblatt.url }}){: download="{{ site.data.config4e.infoblatt.download }}"}
+- [Vereinsstatuten]({{ site.data.config4e.statuten.url }})
+
 ## Was kostet eine kWh insgesamt? {#vergleich}
 
 Die Grafik zeigt, wie sich der Preis für eine kWh zusammensetzt und woher die Ersparnis kommt. Grundlage sind unser Abnahmetarif und das [Preisblatt 2026 der Linz Netz GmbH](https://www.linznetz.at/media/linz_netz_website/netz_dokumente/Strom-Netzentgelte-Abgaben-2026.pdf) (Netzentgelte und Abgaben, gültig ab 1. Jänner 2026).

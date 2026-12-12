@@ -66,11 +66,12 @@ Verrechnung von Energie innerhalb der Energiegemeinschaft!
 
 ### Ausfüllen des Anmeldeformulars
 
-Am einfachsten geht es mit unserem [Online-Antrag](/aufnahmeantrag/): Er erstellt den Aufnahmeantrag und das SEPA-Lastschriftmandat als PDF. Wenn Sie lieber Papier verwenden, drucken Sie das passende Formular und das SEPA-Lastschriftmandat aus:
+Am einfachsten geht es mit unserem [Online-Antrag](/aufnahmeantrag/): Er erstellt den Aufnahmeantrag samt SEPA-Lastschriftmandat als PDF. Wenn Sie lieber Papier verwenden, drucken Sie das Formular aus; das SEPA-Lastschriftmandat ist darin enthalten:
 
-- [{{ site.data.config4e.form_buyer.text }}]({{ site.data.config4e.form_buyer.url }}){: download="{{ site.data.config4e.form_buyer.download }}"}
-- [{{ site.data.config4e.form_buyer_seller_url.text }}]({{ site.data.config4e.form_buyer_seller_url.url }}){: download="{{ site.data.config4e.form_buyer_seller_url.download }}"}
-- [{{ site.data.config4e.form_sepa.text }}]({{ site.data.config4e.form_sepa.url }}){: download="{{ site.data.config4e.form_sepa.download }}"}
+- [{{ site.data.config4e.form_buyer.text }}]({{ site.data.config4e.form_buyer.url }}){: download="{{ site.data.config4e.form_buyer.download }}"} (für alle Mitglieder)
+- [{{ site.data.config4e.form_buyer_seller_url.text }}]({{ site.data.config4e.form_buyer_seller_url.url }}){: download="{{ site.data.config4e.form_buyer_seller_url.download }}"} (zusätzlich, wenn Sie Strom einspeisen)
+
+Grundlage Ihrer Mitgliedschaft sind die [{{ site.data.config4e.alb.text }}]({{ site.data.config4e.alb.url }}), das [{{ site.data.config4e.preisblatt.text }}]({{ site.data.config4e.preisblatt.url }}) und die [Vereinsstatuten]({{ site.data.config4e.statuten.url }}); das [{{ site.data.config4e.infoblatt.text }}]({{ site.data.config4e.infoblatt.url }}) fasst das Wichtigste zusammen. Bitte lesen Sie diese Unterlagen vor der Unterschrift. Mit dem Antrag bestätigen Sie, dass Sie sie erhalten haben.
 
 Bitte füllen Sie das Formular gewissenhaft, vollständig und wahrheitsgemäß aus. Wir möchten ausdrücklich darauf
 hinweisen, dass Sie für die Richtigkeit der Angaben verantwortlich sind und
@@ -78,7 +79,7 @@ falsche Angaben - vor allem zur steuerlichen Situation - zu rechtlichen Konseque
 
 ### Übermittlung des Anmeldeformulars
 
-Unterschreiben Sie den vollständig ausgefüllten Aufnahmeantrag und das SEPA-Lastschriftmandat. Schicken Sie beides per E-Mail an `{{ site.data.config4e.contact.mailRegister }}`. Oder werfen Sie beides in unseren Briefkasten: {{ site.data.config4e.contact.street }}, {{ site.data.config4e.contact.zip }} {{ site.data.config4e.contact.town }}.
+Unterschreiben Sie den vollständig ausgefüllten Aufnahmeantrag auf Seite 2 zweimal: beim SEPA-Lastschriftmandat (als Kontoinhaber:in) und unten als Antragsteller:in. Schicken Sie ihn per E-Mail an `{{ site.data.config4e.contact.mailRegister }}`. Oder werfen Sie ihn in unseren Briefkasten: {{ site.data.config4e.contact.street }}, {{ site.data.config4e.contact.zip }} {{ site.data.config4e.contact.town }}.
 
 So können Sie unterschreiben:
 

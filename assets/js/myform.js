@@ -97,22 +97,41 @@
   var rolleRadios = form.querySelectorAll('input[name="Rolle"]');
   var blockStrombedarf = document.getElementById('block-strombedarf');
   var blockAnlagengroesse = document.getElementById('block-anlagengroesse');
+  var blockUst = document.getElementById('block-ust');
+  var speicherRadios = form.querySelectorAll('input[name="Speicher"]');
+  var speicherKapazitaet = document.getElementById('f-speicher-kapazitaet');
+
+  function isBeide(){
+    return form.querySelector('input[name="Rolle"]:checked').value === 'Bezieher und Einspeiser';
+  }
+
+  // Storage capacity is only asked for (and required) when a storage exists.
+  function applySpeicher(){
+    var ja = document.getElementById('speicher-ja').checked;
+    document.getElementById('block-speicher-kapazitaet').hidden = !ja;
+    speicherKapazitaet.required = isBeide() && ja;
+  }
+  speicherRadios.forEach(function(r){ r.addEventListener('change', applySpeicher); });
 
   function applyRolle(){
-    var rolle = form.querySelector('input[name="Rolle"]:checked').value;
-    var isBeidemitglied = rolle === 'Bezieher und Einspeiser';
+    var isBeidemitglied = isBeide();
     blockStrombedarf.hidden = false;
     blockAnlagengroesse.hidden = !isBeidemitglied;
+    document.getElementById('f-anlagengroesse').required = isBeidemitglied;
+    speicherRadios[0].required = isBeidemitglied;
+    blockUst.hidden = !isBeidemitglied;
+    form.querySelectorAll('input[name="USt_Behandlung"]')[0].required = isBeidemitglied;
     document.getElementById('block-zaehlpunkt-einspeiser').hidden = !isBeidemitglied;
     document.getElementById('f-zaehlpunkt-einspeiser').required = isBeidemitglied;
     document.getElementById('block-teilnahmefaktor-einspeiser').hidden = !isBeidemitglied;
     document.getElementById('f-teilnahmefaktor-einspeiser').required = isBeidemitglied;
+    applySpeicher();
     updateZaehlpunktValidity();
   }
   rolleRadios.forEach(function(r){ r.addEventListener('change', applyRolle); });
 
-  /* --- VAT status: visual highlight --- */
-  var ustRadios = form.querySelectorAll('input[name="USt_Behandlung"]');
+  /* --- VAT status and storage: visual highlight --- */
+  var ustRadios = form.querySelectorAll('input[name="USt_Behandlung"], input[name="Speicher"]');
 
   function applyUst(){
     ustRadios.forEach(function(r){
@@ -138,8 +157,12 @@
   /* in the browser; no server involved.                          */
   /* ============================================================ */
 
-  // PDF template: page 0 = Bezieher, page 1 = Einspeiser, both with AcroForm fields.
+  // PDF template: pages 0-1 = Bezieher, pages 2-3 = Einspeiser, all with AcroForm fields.
+  // The SEPA direct debit mandate is part of page 2 of each application.
   var PDF_TEMPLATE = '/assets/docs/Aufnahmeantrag-template.pdf';
+
+  // Austrian notation for decimals in the PDF (9.5 -> 9,5).
+  function decimalDe(value){ return value == null || value === '' ? '' : String(value).replace('.', ','); }
 
   async function generatePdf(){
     var data = Object.fromEntries(new FormData(form));
@@ -154,8 +177,9 @@
     var pdfDoc = await PDFLib.PDFDocument.load(bytes);
     var pdfForm = pdfDoc.getForm();
 
-    var vorname = isFirma ? (data.Firmenname || '') : (data.Vorname || '');
+    var vorname = isFirma ? '' : (data.Vorname || '');
     var nachname = isFirma ? '' : (data.Nachname || '');
+    var organisation = isFirma ? (data.Firmenname || '') : '';
     var fullAddress = (data.Strasse_Hausnummer || '') + ', ' + (data.PLZ || '') + ' ' + (data.Ort || '');
 
     function setText(name, value){
@@ -165,94 +189,61 @@
     function checkField(name){
       try { pdfForm.getCheckBox(name).check(); } catch(e){}
     }
+    function hasField(name){
+      try { pdfForm.getField(name); return true; } catch(e){ return false; }
+    }
 
-    // Bezieher page (page 0) — always filled
-    setText('txtBezieherVorname',           vorname);
-    setText('txtBezieherNachname',          nachname);
-    setText('txtBezieherAdresse',           fullAddress);
-    setText('txtBezieherEmailAdresse',      data.email);
-    setText('txtBezieherTelefonnummer',     data.Telefon);
-    setText('txtBezieherUidNummer',         data.UID_Nummer);
-    setText('txtBezieherZaehlpunktnummer',  zpRest(data.Zaehlpunkt_Bezieher_Rest));
-    setText('nbrBezieherTeilnahmefaktor',   data.Teilnahmefaktor_Bezieher);
-    setText('nbrBezieherStrombedarf',       data.Strombedarf_kWh);
-    setText('txtBezieherKontoName',         data.Kontoinhaber);
-    setText('txtBezieherKontoIban',         formatIban(data.IBAN));
-    if (data.Vereinsstatuten_Erhalt) checkField('chkBezieherStatuten');
+    // Zählpunkt: the template has either one field (...Zaehlpunktnummer) or 20 single-digit boxes (...Zaehlpunkt01-20).
+    function setZaehlpunkt(role, rest){
+      if (!rest) return;
+      var base = 'txt' + role + 'Zaehlpunkt';
+      if (!hasField(base + '01')){ setText(base + 'nummer', rest); return; }
+      for (var i = 0; i < 20; i++) setText(base + String(i + 1).padStart(2, '0'), rest.charAt(i));
+    }
 
-    // Einspeiser page (page 1) — only for combined membership
+    // Fields that appear in the same form on both applications
+    function fillCommon(role){
+      setText('txt' + role + 'Vorname',             vorname);
+      setText('txt' + role + 'Nachname',            nachname);
+      setText('txt' + role + 'Organisation',        organisation);
+      setText('txt' + role + 'Adresse',             fullAddress);
+      setText('txt' + role + 'Email',               data.email);
+      setText('txt' + role + 'Telefon',             data.Telefon);
+      setText('txt' + role + 'UidNummer',           data.UID_Nummer);
+      setText('txt' + role + 'Kontoinhaber',        data.Kontoinhaber);
+      setText('txt' + role + 'KontoinhaberAdresse', data.Kontoinhaber_Adresse);
+      setText('txt' + role + 'Iban',                formatIban(data.IBAN));
+      if (data.Unterlagen_Akzeptiert) checkField('chk' + role + 'UnterlagenAkzeptiert');
+    }
+
+    // Bezieher application (pages 0-1) - always filled
+    fillCommon('Bezieher');
+    setZaehlpunkt('Bezieher', zpRest(data.Zaehlpunkt_Bezieher_Rest));
+    setText('nbrBezieherTeilnahmefaktor', data.Teilnahmefaktor_Bezieher);
+    setText('nbrBezieherStrombedarf',     data.Strombedarf_kWh);
+
+    // Einspeiser application (pages 2-3) - only for combined membership
     if (isBeidemitglied){
-      setText('txtEinspeiserVorname',           vorname);
-      setText('txtEinspeiserNachname',          nachname);
-      setText('txtEinspeiserAdresse',           fullAddress);
-      setText('txtEinspeiserEmailAdresse',      data.email);
-      setText('txtEinspeiserTelefonnummer',     data.Telefon);
-      setText('txtEinspeiserUidNummer',         data.UID_Nummer);
-      setText('txtEinspeiserZaehlpunktnummer',  zpRest(data.Zaehlpunkt_Einspeiser_Rest));
-      setText('nbrEinspeiserTeilnahmefaktor',   data.Teilnahmefaktor_Einspeiser);
-      setText('nbrEinspeiserAnlagengroesse',    data.Anlagengroesse_kWp);
-      setText('txtEinspeiserKontoName',         data.Kontoinhaber);
-      setText('txtEinspeiserKontoIban',         formatIban(data.IBAN));
-      if (data.Vereinsstatuten_Erhalt) checkField('chkEinspeiserStatuten');
+      fillCommon('Einspeiser');
+      setZaehlpunkt('Einspeiser', zpRest(data.Zaehlpunkt_Einspeiser_Rest));
+      setText('nbrEinspeiserTeilnahmefaktor', data.Teilnahmefaktor_Einspeiser);
+      setText('nbrEinspeiserAnlagengroesse',  decimalDe(data.Anlagengroesse_kWp));
+      if (data.Speicher === 'ja'){
+        checkField('chkEinspeiserSpeicherJa');
+        setText('nbrEinspeiserSpeicherKapazitaet', decimalDe(data.Speicher_Kapazitaet_kWh));
+      } else if (data.Speicher === 'nein'){
+        checkField('chkEinspeiserSpeicherNein');
+      }
+      // VAT status only matters for the feed-in credit note; consumption always carries statutory VAT.
+      if (data.USt_Behandlung) checkField('chkEinspeiserUst' + data.USt_Behandlung);
     }
 
-    // VAT status: one checkbox field per page
-    var ust = data.USt_Behandlung || '';
-    var UST_BEZIEHER = {
-      'Privater bzw. Kleinunternehmer (< € 55.000,-- Umsatz p.a.)': 'chkBezieherSteuerKleinunternehmer',
-      'Unternehmer (20% USt)':                                       'chkBezieherSteuerUnternehmer',
-      'pauschalierter Landwirt (13% USt)':                           'chkBezieherSteuerLandwirt',
-      'Gemeinde - Betrieb gewerblicher Art':                         'chkBezieherSteuerGemeindeGewerbe',
-      'Gemeinde - Kein Betrieb gewerblicher Art':                    'chkBezieherSteuerGemeindeKeinGewerbe'
-    };
-    var UST_EINSPEISER = {
-      'Privater bzw. Kleinunternehmer (< € 55.000,-- Umsatz p.a.)': 'chkEinspeiserSteuerKleinunternehmer',
-      'Unternehmer (20% USt)':                                       'chkEinspeiserSteuerUnternehmer',
-      'pauschalierter Landwirt (13% USt)':                           'chkEinspeiserSteuerLandwirt',
-      'Gemeinde - Betrieb gewerblicher Art':                         'chkEinspeiserSteuerGemeindeGewerbe',
-      'Gemeinde - Kein Betrieb gewerblicher Art':                    'chkEinspeiserSteuerGemeindeKeinGewerbe'
-    };
-    if (UST_BEZIEHER[ust]) checkField(UST_BEZIEHER[ust]);
-    if (isBeidemitglied && UST_EINSPEISER[ust]) checkField(UST_EINSPEISER[ust]);
-
-    // Flatten fields; remove Einspeiser page for Bezieher-only membership
+    // Flatten fields; remove the Einspeiser application for Bezieher-only membership
     pdfForm.flatten();
-    if (!isBeidemitglied) pdfDoc.removePage(1);
-
-    return pdfDoc.save();
-  }
-
-  // Path to the SEPA direct debit mandate PDF template.
-  var PDF_SEPA_TEMPLATE = '/assets/docs/SEPA-Lastschriftmandat-template.pdf';
-
-  async function generateSepa(){
-    var data = Object.fromEntries(new FormData(form));
-    var isFirma = data.Antragstellertyp === 'Firma';
-    var name = isFirma ? (data.Firmenname || '') : ((data.Vorname || '') + ' ' + (data.Nachname || '')).trim();
-    var fullAddress = (data.Strasse_Hausnummer || '') + ', ' + (data.PLZ || '') + ' ' + (data.Ort || '');
-    var datum = new Date().toLocaleDateString('de-AT');
-
-    var bytes = await fetch(PDF_SEPA_TEMPLATE).then(function(r){
-      if (!r.ok) throw new Error('SEPA-Vorlage nicht erreichbar: ' + PDF_SEPA_TEMPLATE);
-      return r.arrayBuffer();
-    });
-
-    var pdfDoc = await PDFLib.PDFDocument.load(bytes);
-    var pdfForm = pdfDoc.getForm();
-
-    function setText(name, value){
-      if (value == null || value === '') return;
-      try { pdfForm.getTextField(name).setText(String(value)); } catch(e){}
+    if (!isBeidemitglied){
+      pdfDoc.removePage(3);
+      pdfDoc.removePage(2);
     }
-
-    setText('txtSepaZahlerName',      name);
-    setText('txtSepaZahlerAdresse',   fullAddress);
-    setText('txtSepaIban',            formatIban(data.IBAN));
-    setText('txtSepaBic',             compactUpper(data.BIC || ''));
-    setText('txtSepaKreditinstitut',  data.Kreditinstitut);
-    setText('txtSepaDatum',           datum);
-
-    pdfForm.flatten();
 
     return pdfDoc.save();
   }
@@ -261,26 +252,23 @@
   var btnPdf = document.getElementById('btn-pdf');
   var nextBox = document.getElementById('f4e-next');
   var dlAntrag = document.getElementById('dl-antrag');
-  var dlSepa = document.getElementById('dl-sepa');
   var btnShare = document.getElementById('btn-share');
   var shareHint = document.getElementById('share-hint');
   var objectUrls = [];
   var shareFiles = [];
 
   function showError(text){
-    msg.textContent = 'Die PDFs konnten nicht erstellt werden. Bitte versuchen Sie es noch einmal oder verwenden Sie das Papierformular. (Technische Details: ' + text + ')';
+    msg.textContent = 'Das PDF konnte nicht erstellt werden. Bitte versuchen Sie es noch einmal oder verwenden Sie das Papierformular. (Technische Details: ' + text + ')';
     msg.className = 'f4e-msg show err';
   }
 
-  function showResult(antragBytes, sepaBytes){
-    // Old URLs are only revoked when new PDFs replace them; revoking right after a click breaks downloads in Safari/Firefox.
+  function showResult(antragBytes){
+    // Old URLs are only revoked when a new PDF replaces them; revoking right after a click breaks downloads in Safari/Firefox.
     objectUrls.forEach(function(u){ URL.revokeObjectURL(u); });
     var antrag = new File([antragBytes], '4e-Aufnahmeantrag.pdf', { type: 'application/pdf' });
-    var sepa = new File([sepaBytes], '4e-SEPA-Lastschriftmandat.pdf', { type: 'application/pdf' });
-    shareFiles = [antrag, sepa];
+    shareFiles = [antrag];
     dlAntrag.href = URL.createObjectURL(antrag);
-    dlSepa.href = URL.createObjectURL(sepa);
-    objectUrls = [dlAntrag.href, dlSepa.href];
+    objectUrls = [dlAntrag.href];
     btnShare.hidden = !(navigator.canShare && navigator.canShare({ files: shareFiles }));
     shareHint.hidden = btnShare.hidden;
     nextBox.hidden = false;
@@ -291,12 +279,12 @@
   btnShare.addEventListener('click', function(){
     navigator.share({ files: shareFiles, title: 'Aufnahmeantrag 4E Schwertberg' }).catch(function(e){
       if (e && e.name === 'AbortError') return;
-      msg.textContent = 'Das Teilen hat nicht funktioniert. Bitte speichern Sie die beiden PDFs über die Schaltflächen oben und hängen Sie sie selbst an Ihre E-Mail an. (Technische Details: ' + (e && e.message ? e.message : String(e)) + ')';
+      msg.textContent = 'Das Teilen hat nicht funktioniert. Bitte speichern Sie das PDF über die Schaltfläche oben und hängen Sie es selbst an Ihre E-Mail an. (Technische Details: ' + (e && e.message ? e.message : String(e)) + ')';
       msg.className = 'f4e-msg show err';
     });
   });
 
-  // Edited answers would leave the PDFs shown here out of date.
+  // Edited answers would leave the PDF shown here out of date.
   function hideResult(){ nextBox.hidden = true; }
   form.addEventListener('input', hideResult);
   form.addEventListener('change', hideResult);
@@ -306,17 +294,17 @@
     updateIbanValidity();
     if (!form.reportValidity()) return;
     btnPdf.disabled = true;
-    btnPdf.textContent = 'PDFs werden erstellt …';
+    btnPdf.textContent = 'PDF wird erstellt ...';
     msg.className = 'f4e-msg';
-    Promise.all([generatePdf(), generateSepa()])
-      .then(function(pdfs){ showResult(pdfs[0], pdfs[1]); })
+    generatePdf()
+      .then(showResult)
       .catch(function(e){
         console.error(e);
         showError(e && e.message ? e.message : String(e));
       })
       .finally(function(){
         btnPdf.disabled = false;
-        btnPdf.textContent = 'Antrag erstellen (2 PDFs)';
+        btnPdf.textContent = 'Antrag erstellen (PDF)';
       });
   });
 })();

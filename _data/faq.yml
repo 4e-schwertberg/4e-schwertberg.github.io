@@ -1,7 +1,7 @@
 - q: Wer kann mitmachen?
   a: >-
     Haushalte, Betriebe und Gemeinden, deren Stromanschluss im Netz der Linz Netz GmbH in unserem
-    Regionalbereich (Regional-ID EGR00047) liegt – zum Beispiel in Schwertberg, Mauthausen,
+    Regionalbereich (Regional-ID EGR00047) liegt - zum Beispiel in Schwertberg, Mauthausen,
     Ried in der Riedmark, Langenstein und Tragwein. Ein Teil von Schwertberg wird vom
     Elektrizitätswerk Perg versorgt. Dort ist eine Teilnahme derzeit leider nicht möglich.
     [Bin ich dabei?](/#bin-ich-dabei)
@@ -9,8 +9,9 @@
   a: >-
     Ihre Kontaktdaten, Ihre Zählpunktnummer (steht auf der Stromrechnung, 33 Zeichen, beginnt mit
     AT 003100) und Ihre IBAN. Wenn Sie auch Strom einspeisen, brauchen Sie zusätzlich die
-    Zählpunktnummer Ihrer Einspeisung. Ihren geschätzten Jahresverbrauch und die Größe Ihrer Anlage
-    in kWp verwenden wir für die Planung.
+    Zählpunktnummer Ihrer Einspeisung, die Größe Ihrer Anlage in kWp und - falls vorhanden - die
+    Kapazität Ihres Stromspeichers in kWh. Ihren geschätzten Jahresverbrauch (optional) verwenden wir
+    für die Planung.
 - q: Was ist eine Erneuerbare-Energie-Gemeinschaft (EEG) und wie funktioniert sie?
   a: >-
     In einer Erneuerbare-Energie-Gemeinschaft (EEG) teilen Nachbarinnen und Nachbarn Strom aus
@@ -30,7 +31,7 @@
 - q: Welche Vorteile habe ich als Mitglied?
   a: >-
     Für den Strom, den Sie aus der Gemeinschaft beziehen, gilt unser stabiler Preis. Dazu kommen
-    gesetzliche Ermäßigungen – aber nur für diese Strommenge: ein geringeres Netznutzungsentgelt
+    gesetzliche Ermäßigungen - aber nur für diese Strommenge: ein geringeres Netznutzungsentgelt
     (2026 um 28 % günstiger), keine Elektrizitätsabgabe und kein Erneuerbaren-Förderbeitrag.
     Details und Einschränkungen finden Sie unter [Preise](/preise/#vorteile).
 - q: Muss ich eine PV-Anlage haben, um bei der 4E mitmachen zu können?
@@ -40,14 +41,23 @@
 - q: Wie kann ich aus dem Verein austreten?
   a: >-
     Teilen Sie uns Ihren Austritt schriftlich mit. Eine E-Mail an info@4e-schwertberg.at genügt.
-    Die Kündigungsfrist beträgt mindestens einen Monat.
-    Der Austritt wird zum Ende der laufenden Abrechnungsperiode wirksam. Eine Abrechnungsperiode ist
-    derzeit ein Quartal. Beispiel: Erreicht uns Ihre Kündigung bis Ende Februar, endet Ihre
-    Mitgliedschaft am 31. März. Bereits bezahlte Mitgliedsbeiträge werden nicht zurückerstattet.
+    Der Austritt wird zum Ende eines Kalenderquartals wirksam. Die Kündigungsfrist beträgt einen
+    Monat, für Haushalte und Kleinunternehmen 14 Tage (ALB Punkt 5.3). Beispiel: Erreicht uns Ihre
+    Kündigung bis Ende Februar (Haushalte: bis 17. März), endet Ihre Mitgliedschaft am 31. März.
+    Bereits bezahlte Mitgliedsbeiträge werden nicht zurückerstattet.
 - q: Von wem und wann bekomme ich die Stromabrechnung bzw. Gutschrift?
   a: >-
-    Die 4E rechnet vierteljährlich im Nachhinein ab. Es gibt keine Vorauszahlungen.
-    Beträge werden von Ihrem Konto abgebucht, Gutschriften auf Ihr Konto überwiesen.
+    Die 4E rechnet standardmäßig vierteljährlich im Nachhinein ab. Es gibt keine Vorauszahlungen.
+    Rechnungen und Gutschriften bekommen Sie per E-Mail. Rechnungsbeträge werden per
+    SEPA-Lastschrift von Ihrem Konto abgebucht, Gutschriften auf Ihr Konto überwiesen.
+- q: Wie ändere ich meine Bankverbindung?
+  a: >-
+    Für ein neues Konto braucht es ein neues SEPA-Lastschriftmandat. Füllen Sie das
+    [SEPA-Lastschriftmandat](/assets/docs/SEPA-Lastschriftmandat-template.pdf){: download="4e-SEPA-Lastschriftmandat.pdf"} aus und kreuzen Sie
+    "Änderung der Bankverbindung" an. Die Kontoinhaberin bzw. der Kontoinhaber unterschreibt es.
+    Schicken Sie es per E-Mail an info@4e-schwertberg.at.
+    Bitte melden Sie den Wechsel rechtzeitig, bevor Sie Ihr altes Konto auflösen. Sonst kann eine
+    Abbuchung scheitern, und die Bankspesen müssten wir weiterverrechnen.
 - q: Wer verrechnet die verminderten Netzkosten?
   a: >-
     Das ermäßigte Netzentgelt verrechnet wie bisher die Linz Netz GmbH, meist über die Rechnung Ihres
@@ -61,4 +71,6 @@
 - q: Was ändert sich durch das neue Elektrizitätswirtschaftsgesetz (ElWG)?
   a: >-
     Seit 1. Oktober 2026 gilt das ElWG. Energiegemeinschaften heißen dort „gemeinsame
-    Energienutzung“. Für bestehende Mitglieder ändert sich nichts. Sie müssen nichts tun.
+    Energienutzung“. Die Bedingungen für Strombezug und Einspeisung stehen jetzt in unseren
+    [Allgemeinen Lieferbedingungen (ALB)](/preise/#unterlagen), dazu gibt es ein Preisblatt und ein
+    Informationsblatt. Die Preise bleiben gleich.

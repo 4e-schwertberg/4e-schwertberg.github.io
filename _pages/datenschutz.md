@@ -7,7 +7,7 @@ permalink: /datenschutz/
 {% assign c = site.data.config4e.contact %}
 Hier erklären wir, welche persönlichen Daten wir verarbeiten, wofür wir sie brauchen und welche Rechte Sie haben.
 
-Stand: November 2026
+Stand: Dezember 2026
 
 ## Wer ist verantwortlich?
 
@@ -59,14 +59,14 @@ Wenn Sie Mitglied werden möchten, verarbeiten wir:
 - Name bzw. Firmenname, Adresse und E-Mail-Adresse
 - UID-Nummer, falls Sie eine haben
 - Zählpunktnummer(n) und Teilnahmefaktor
-- Ihre umsatzsteuerliche Einstufung
-- Bankverbindung (IBAN, Kontoinhaber:in, BIC, Kreditinstitut) und SEPA-Lastschriftmandat
-- Freiwillige Angaben: Telefonnummer, geschätzter Strombedarf bzw. Anlagengröße
+- bei Einspeisung: Ihre umsatzsteuerliche Einstufung, die Größe Ihrer Anlage und, falls vorhanden, die Kapazität Ihres Stromspeichers
+- Bankverbindung (IBAN, Kontoinhaber:in, bei abweichender Kontoinhaber:in auch deren Anschrift; bei älteren Mandaten auch BIC und Kreditinstitut) und SEPA-Lastschriftmandat
+- Freiwillige Angaben: Telefonnummer, geschätzter Strombedarf
 - nach Ihrem Beitritt: Ihre Viertelstundenwerte (Strommengen je 15 Minuten), die Ihnen zugeteilte Strommenge aus der Gemeinschaft sowie Abrechnungs- und Zahlungsdaten
 
 ### Wie funktioniert das Online-Formular?
 
-Das Online-Formular erstellt die PDFs direkt in Ihrem Browser. Ihre Eingaben werden dabei nicht an uns oder andere übertragen. Wir erhalten Ihre Daten erst, wenn Sie uns die PDFs per E-Mail schicken oder in unseren Briefkasten werfen.
+Das Online-Formular erstellt das PDF direkt in Ihrem Browser. Ihre Eingaben werden dabei nicht an uns oder andere übertragen. Wir erhalten Ihre Daten erst, wenn Sie uns das PDF per E-Mail schicken oder in unseren Briefkasten werfen.
 
 ### Wofür und auf welcher Rechtsgrundlage?
 

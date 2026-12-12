@@ -127,7 +127,7 @@ hidden: true
     </svg>
     <p class="f4e-eyebrow">Aufnahmeantrag</p>
     <h2>Mitglied werden bei 4E Schwertberg</h2>
-    <p>Füllen Sie das Formular aus. Am Ende erhalten Sie zwei PDFs, die Sie unterschreiben und uns schicken.</p>
+    <p>Füllen Sie das Formular aus. Am Ende erhalten Sie Ihren Aufnahmeantrag samt SEPA-Lastschriftmandat als PDF, das Sie unterschreiben und uns schicken.</p>
   </div>
 
   <div class="f4e-body">
@@ -184,16 +184,17 @@ hidden: true
         <div class="f4e-row">
           <div class="f4e-field">
             <label for="f-email">E-Mail-Adresse</label>
-            <input type="email" id="f-email" name="email" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" required autocomplete="email">
+            <input type="email" id="f-email" name="email" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" required autocomplete="email" aria-describedby="hint-email">
           </div>
           <div class="f4e-field">
             <label for="f-tel">Telefonnummer <span style="font-weight:400;color:var(--f4e-muted);">(optional)</span></label>
             <input type="tel" id="f-tel" name="Telefon" autocomplete="tel">
           </div>
         </div>
+        <p class="f4e-hint" id="hint-email" style="margin-top:-10px;margin-bottom:18px;">Die Kommunikation mit dem Verein erfolgt ausschließlich elektronisch an diese E-Mail-Adresse, u. a. Rechnungen, Gutschriften und Mitteilungen über Änderungen von Preisen und ALB.</p>
 
         <div class="f4e-field">
-          <label for="f-uid">UID-Nr. <span style="font-weight:400;color:var(--f4e-muted);">(falls vorhanden)</span></label>
+          <label for="f-uid">UID-Nr. <span style="font-weight:400;color:var(--f4e-muted);">(nur bei Unternehmen, Gemeinden und Vereinen)</span></label>
           <input type="text" id="f-uid" name="UID_Nummer" placeholder="ATU...">
         </div>
       </div>
@@ -242,74 +243,71 @@ hidden: true
           <p class="f4e-hint" id="hint-teilnahmefaktor-einspeiser">Normalerweise 100 %. Weniger nur, wenn Sie auch an eine andere Energiegemeinschaft Strom liefern.</p>
         </div>
 
-        <div class="f4e-field" id="block-anlagengroesse" hidden>
-          <label for="f-anlagengroesse">Anlagengröße <span style="font-weight:400;color:var(--f4e-muted);">(optional, kWp)</span></label>
-          <input type="number" id="f-anlagengroesse" name="Anlagengroesse_kWp" min="0" step="0.1" aria-describedby="hint-anlagengroesse">
-          <p class="f4e-hint" id="hint-anlagengroesse">Ihre Angabe hilft uns bei der Planung.</p>
+        <div id="block-anlagengroesse" hidden>
+          <div class="f4e-field">
+            <label for="f-anlagengroesse">Anlagengröße (kWp)</label>
+            <input type="number" id="f-anlagengroesse" name="Anlagengroesse_kWp" min="0" step="0.01">
+          </div>
+
+          <fieldset style="border:0;padding:0;margin:0 0 18px;min-width:0;">
+            <legend style="font-size:14px;font-weight:600;margin-bottom:6px;">Stromspeicher</legend>
+            <div class="f4e-row">
+              <div class="f4e-radio-item" style="flex:1;">
+                <input type="radio" id="speicher-nein" name="Speicher" value="nein">
+                <label for="speicher-nein">nein</label>
+              </div>
+              <div class="f4e-radio-item" style="flex:1;">
+                <input type="radio" id="speicher-ja" name="Speicher" value="ja">
+                <label for="speicher-ja">ja</label>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="f4e-field" id="block-speicher-kapazitaet" hidden>
+            <label for="f-speicher-kapazitaet">Speicherkapazität (kWh)</label>
+            <input type="number" id="f-speicher-kapazitaet" name="Speicher_Kapazitaet_kWh" min="0" step="0.01">
+          </div>
+          <p class="f4e-hint" style="font-size:12.5px;color:var(--f4e-muted);line-height:1.45;margin-top:-8px;margin-bottom:18px;">Diese Angaben sind verpflichtend; der Verein benötigt sie für die Verwaltung der Gemeinschaft und seine gesetzlichen Pflichten als Energiegemeinschaft. Änderungen (z. B. Erweiterung der Anlage, neuer Speicher) melden Sie uns bitte umgehend.</p>
         </div>
       </div>
 
-      <!-- VAT status -->
-      <div class="f4e-section">
-        <p class="f4e-section-label">USt-steuerliche Behandlung, ich bin ein(e)</p>
+      <!-- VAT status (feed-in only; consumption is always billed plus statutory VAT) -->
+      <div class="f4e-section" id="block-ust" hidden>
+        <p class="f4e-section-label">Umsatzsteuerliche Einstufung (maßgeblich für die Gutschrift), ich bin</p>
 
         <fieldset class="f4e-radio-list" id="ust-radio-list">
-          <legend class="f4e-sr-only">USt-steuerliche Behandlung</legend>
+          <legend class="f4e-sr-only">Umsatzsteuerliche Einstufung</legend>
           <div class="f4e-radio-item">
-            <input type="radio" id="ust-1" name="USt_Behandlung" value="Privater bzw. Kleinunternehmer (< € 55.000,-- Umsatz p.a.)" required>
-            <label for="ust-1">Privater bzw. Kleinunternehmer (&lt; € 55.000,-- Umsatz p.a.)</label>
+            <input type="radio" id="ust-1" name="USt_Behandlung" value="PrivatKleinunternehmer">
+            <label for="ust-1">Privatperson bzw. Kleinunternehmer</label>
           </div>
           <div class="f4e-radio-item">
-            <input type="radio" id="ust-2" name="USt_Behandlung" value="Unternehmer (20% USt)">
-            <label for="ust-2">Unternehmer (20% USt)</label>
+            <input type="radio" id="ust-2" name="USt_Behandlung" value="Unternehmer">
+            <label for="ust-2">Unternehmer (20 % USt)</label>
           </div>
           <div class="f4e-radio-item">
-            <input type="radio" id="ust-3" name="USt_Behandlung" value="pauschalierter Landwirt (13% USt)">
-            <label for="ust-3">pauschalierter Landwirt (13% USt)</label>
+            <input type="radio" id="ust-3" name="USt_Behandlung" value="Landwirt">
+            <label for="ust-3">pauschalierter Land- und Forstwirt (13 % USt)</label>
           </div>
           <div class="f4e-radio-item">
-            <input type="radio" id="ust-4" name="USt_Behandlung" value="Gemeinde - Betrieb gewerblicher Art">
-            <label for="ust-4">Gemeinde – Betrieb gewerblicher Art</label>
+            <input type="radio" id="ust-4" name="USt_Behandlung" value="GemeindeMitBgA">
+            <label for="ust-4">Gemeinde mit Betrieb gewerblicher Art</label>
           </div>
           <div class="f4e-radio-item">
-            <input type="radio" id="ust-5" name="USt_Behandlung" value="Gemeinde - Kein Betrieb gewerblicher Art">
-            <label for="ust-5">Gemeinde – Kein Betrieb gewerblicher Art</label>
+            <input type="radio" id="ust-5" name="USt_Behandlung" value="GemeindeOhneBgA">
+            <label for="ust-5">Gemeinde ohne Betrieb gewerblicher Art</label>
           </div>
         </fieldset>
-
-        <div class="f4e-check" style="margin-top:16px;">
-          <input type="checkbox" id="steuer-confirm" name="Steuerliche_Bestaetigung" value="Ja" required>
-          <label for="steuer-confirm">
-            Ich hafte für die Richtigkeit und Vollständigkeit meiner Angaben, insbesondere zur steuerlichen Behandlung, und werde jede Änderung unaufgefordert und unverzüglich dem Verein 4E Schwertberg schriftlich bekannt geben.<span class="f4e-tag">Pflicht</span>
-          </label>
-        </div>
       </div>
 
       <!-- Bank account / SEPA -->
       <div class="f4e-section f4e-tint">
-        <p class="f4e-section-label">Bankverbindung &amp; SEPA-Lastschriftmandat</p>
+        <p class="f4e-section-label">Preise, Abrechnung &amp; SEPA-Lastschriftmandat</p>
 
         <div class="f4e-info-box">
-          <strong>Mitgliedsbeitrag:</strong> € {{ site.data.config4e.costs.membershipFeeNet }} zuzüglich {{ site.data.config4e.costs.vat }} USt (= € {{ site.data.config4e.costs.membershipFeeWithVAT }},00) pro Kalenderjahr und Zählpunkt. Zahlungen und Gutschriften laufen ausschließlich über Ihr Bankkonto.<br><br>
-          <strong>Gläubiger-Identifikationsnummer von 4E Schwertberg:</strong> {{ site.data.config4e.details.sepaCreditorId }}<br>
-          {{ site.data.config4e.contact.fullName }}, {{ site.data.config4e.contact.street }}, {{ site.data.config4e.contact.zip }} {{ site.data.config4e.contact.town }}.
-        </div>
-
-        <div class="f4e-field">
-          <label for="f-bank">Kreditinstitut <span style="font-weight:400;color:var(--f4e-muted);">(genaue Bezeichnung, optional)</span></label>
-          <input type="text" id="f-bank" name="Kreditinstitut">
-        </div>
-
-        <div class="f4e-row">
-          <div class="f4e-field" style="flex:2;">
-            <label for="f-iban">IBAN</label>
-            <input type="text" id="f-iban" name="IBAN" placeholder="AT..." required inputmode="text" autocomplete="off" spellcheck="false" aria-describedby="hint-iban" style="text-transform:uppercase;">
-            <p class="f4e-hint" id="hint-iban">Die IBAN finden Sie auf Ihrer Bankkarte oder im Online-Banking.</p>
-          </div>
-          <div class="f4e-field" style="flex:1;">
-            <label for="f-bic">BIC <span style="font-weight:400;color:var(--f4e-muted);">(optional)</span></label>
-            <input type="text" id="f-bic" name="BIC" autocomplete="off" style="text-transform:uppercase;">
-          </div>
+          <strong>Preise:</strong> Es gelten Arbeitspreis, Einspeisevergütung und Mitgliedsbeitrag laut <a href="{{ site.data.config4e.preisblatt.url }}" target="_blank" rel="noopener">Preisblatt</a> in der jeweils gültigen Fassung, beim Bezug und beim Mitgliedsbeitrag zuzüglich der gesetzlichen Umsatzsteuer (derzeit: Bezug {{ site.data.config4e.costs.price_buyer }} {{ site.data.config4e.costs.price_buyer_unit }}, Einspeisung {{ site.data.config4e.costs.price_seller }} {{ site.data.config4e.costs.price_seller_unit }}, Mitgliedsbeitrag € {{ site.data.config4e.costs.membershipFeeNet }} je Zählpunkt und Jahr, jeweils netto).<br><br>
+          <strong>Abrechnung:</strong> standardmäßig vierteljährlich. Rechnungsbeträge sind nach Erhalt sofort und ohne Abzug fällig und werden per SEPA-Lastschrift eingezogen; Guthaben überweisen wir auf das unten angegebene Konto.<br><br>
+          <strong>Zahlungsempfänger:</strong> {{ site.data.config4e.contact.fullName }}, {{ site.data.config4e.contact.street }}, {{ site.data.config4e.contact.zip }} {{ site.data.config4e.contact.town }}, Gläubiger-ID {{ site.data.config4e.details.sepaCreditorId }}. Die Mandatsreferenz teilen wir Ihnen vor der ersten Abbuchung mit.
         </div>
 
         <div class="f4e-field">
@@ -320,24 +318,44 @@ hidden: true
           </div>
         </div>
 
+        <div class="f4e-field">
+          <label for="f-kontoinhaber-adresse">Anschrift Kontoinhaber:in <span style="font-weight:400;color:var(--f4e-muted);">(nur wenn abweichend von Ihrer Adresse)</span></label>
+          <input type="text" id="f-kontoinhaber-adresse" name="Kontoinhaber_Adresse">
+        </div>
+
+        <div class="f4e-field">
+          <label for="f-iban">IBAN</label>
+          <input type="text" id="f-iban" name="IBAN" placeholder="AT..." required inputmode="text" autocomplete="off" spellcheck="false" aria-describedby="hint-iban" style="text-transform:uppercase;">
+          <p class="f4e-hint" id="hint-iban">Die IBAN finden Sie auf Ihrer Bankkarte oder im Online-Banking.</p>
+        </div>
+
         <div class="f4e-check">
           <input type="checkbox" id="sepa-confirm" name="SEPA_Mandat_Zustimmung" value="Ja" required>
           <label for="sepa-confirm">
-            <strong>SEPA-Lastschriftmandat:</strong> Ich ermächtige 4E Schwertberg, Zahlungen von meinem oben genannten Konto mittels Lastschrift einzuziehen. Zugleich weise ich mein Kreditinstitut an, die von 4E Schwertberg auf mein Konto gezogenen Lastschriften einzulösen. Hinweis: Ich kann innerhalb von acht Wochen, beginnend mit dem Belastungsdatum, die Erstattung des belasteten Betrags verlangen. Es gelten dabei die mit meinem Kreditinstitut vereinbarten Bedingungen.<span class="f4e-tag">Pflicht</span>
+            <strong>SEPA-Lastschriftmandat:</strong> Ich ermächtige den Verein 4E Schwertberg, Zahlungen von meinem Konto mittels SEPA-Lastschrift einzuziehen. Zugleich weise ich mein Kreditinstitut an, die vom Verein 4E Schwertberg auf mein Konto gezogenen Lastschriften einzulösen. Hinweis: Ich kann innerhalb von acht Wochen, beginnend mit dem Belastungsdatum, die Erstattung des belasteten Betrages verlangen. Es gelten dabei die mit meinem Kreditinstitut vereinbarten Bedingungen.<span class="f4e-tag">Pflicht</span>
           </label>
         </div>
       </div>
 
       <!-- Confirmations & consent -->
       <div class="f4e-section">
-        <p class="f4e-section-label">Bestätigung &amp; Datenschutz</p>
+        <p class="f4e-section-label">Erklärungen &amp; Datenschutz</p>
 
         <div class="f4e-check">
-          <input type="checkbox" id="statuten-confirm" name="Vereinsstatuten_Erhalt" value="Ja" required>
-          <label for="statuten-confirm">
-            Hiermit bestätige ich den Erhalt einer Abschrift der derzeit gültigen <a href="/assets/docs/Vereinsstatuten_4E_Schwertberg.pdf" target="_blank" rel="noopener">Vereinsstatuten</a>.<span class="f4e-tag">Pflicht</span>
+          <input type="checkbox" id="unterlagen-confirm" name="Unterlagen_Akzeptiert" value="Ja" required>
+          <label for="unterlagen-confirm">
+            Ich habe vor meiner Unterschrift die <a href="{{ site.data.config4e.statuten.url }}" target="_blank" rel="noopener">Vereinsstatuten</a>, die <a href="{{ site.data.config4e.alb.url }}" target="_blank" rel="noopener">Allgemeinen Lieferbedingungen (ALB)</a>, das <a href="{{ site.data.config4e.preisblatt.url }}" target="_blank" rel="noopener">Preisblatt</a> und das <a href="{{ site.data.config4e.infoblatt.url }}" target="_blank" rel="noopener">Informationsblatt</a> der 4E Schwertberg in der jeweils gültigen Fassung erhalten und akzeptiere Statuten, ALB und Preisblatt als Grundlage meiner Mitgliedschaft.<span class="f4e-tag">Pflicht</span>
           </label>
         </div>
+
+        <div class="f4e-check">
+          <input type="checkbox" id="angaben-confirm" name="Angaben_Bestaetigung" value="Ja" required>
+          <label for="angaben-confirm">
+            Ich hafte für die Richtigkeit und Vollständigkeit meiner Angaben und melde Änderungen (z. B. Anschrift, E-Mail-Adresse, Bankverbindung, Umsatzsteuerliche Behandlung) unaufgefordert und umgehend per E-Mail an {{ site.data.config4e.contact.mailInfo }}.<span class="f4e-tag">Pflicht</span>
+          </label>
+        </div>
+
+        <p class="f4e-hint">Mein bestehender Stromliefervertrag bzw. Abnahmevertrag mit meinem Energielieferanten bleibt aufrecht und unberührt. Austritt und Beendigung der Teilnahme richten sich nach den Statuten und den ALB.</p>
 
         <div class="f4e-info-box" id="datenschutz-hinweis">
           <strong>Datenschutz – kurz erklärt</strong><br>
@@ -349,35 +367,34 @@ hidden: true
           Alle Details: <a href="/datenschutz/#mitgliedschaft">Datenschutzerklärung</a>
         </div>
 
-        <p class="f4e-hint">Weitere Unterlagen (z. B. Netzzusatzvertrag, 1/4h-Auslesebestätigung) reichen Sie bitte separat auf Anfrage nach.</p>
+        <p class="f4e-hint">Die Teilnahme beginnt nach Annahme durch den Vorstand und Anmeldung beim Netzbetreiber. Ein Energieaustausch in der Gemeinschaft ist jedoch erst möglich, sobald Sie im Kundenportal Ihres Netzbetreibers die Weitergabe Ihrer Viertelstundenwerte an die Energiegemeinschaft freigegeben haben. Fehlende Unterlagen reichen Sie bitte auf Nachfrage nach.</p>
       </div>
 
-      <button type="button" class="f4e-pdf-btn" id="btn-pdf">Antrag erstellen (2 PDFs)</button>
+      <button type="button" class="f4e-pdf-btn" id="btn-pdf">Antrag erstellen (PDF)</button>
       <div class="f4e-msg" id="f4e-msg"></div>
       <div class="f4e-next" id="f4e-next" hidden tabindex="-1">
         <h3>Fast geschafft – so geht es weiter</h3>
         <ol>
           <li>
-            <strong>Beide PDFs speichern.</strong>
+            <strong>PDF speichern.</strong>
             <div class="f4e-next-files">
               <a class="f4e-btn-secondary" id="dl-antrag" href="#" download="4e-Aufnahmeantrag.pdf">Aufnahmeantrag (PDF)</a>
-              <a class="f4e-btn-secondary" id="dl-sepa" href="#" download="4e-SEPA-Lastschriftmandat.pdf">SEPA-Lastschriftmandat (PDF)</a>
             </div>
           </li>
           <li>
-            <strong>Beide PDFs unterschreiben.</strong> Ohne Unterschrift auf dem SEPA-Lastschriftmandat kann Ihre Bank die Abbuchung ablehnen. So können Sie unterschreiben:
+            <strong>Unterschreiben.</strong> Auf Seite 2 jedes Antrags unterschreiben Sie zweimal: beim SEPA-Lastschriftmandat (als Kontoinhaber:in) und unten als Antragsteller:in. Ohne Unterschrift beim SEPA-Lastschriftmandat kann Ihre Bank die Abbuchung ablehnen. So können Sie unterschreiben:
             {% include sign-hint.html %}
           </li>
           <li>
-            <strong>Beides an uns senden:</strong> die unterschriebenen PDFs bzw. Scans oder Fotos per E-Mail an <a href="mailto:{{ site.data.config4e.contact.mailRegister }}?subject=Aufnahmeantrag%204E%20Schwertberg">{{ site.data.config4e.contact.mailRegister }}</a>. Oder werfen Sie die unterschriebenen Ausdrucke in unseren Briefkasten: {{ site.data.config4e.contact.street }}, {{ site.data.config4e.contact.zip }} {{ site.data.config4e.contact.town }}.
+            <strong>An uns senden:</strong> das unterschriebene PDF bzw. einen Scan oder ein Foto per E-Mail an <a href="mailto:{{ site.data.config4e.contact.mailRegister }}?subject=Aufnahmeantrag%204E%20Schwertberg">{{ site.data.config4e.contact.mailRegister }}</a>. Oder werfen Sie den unterschriebenen Ausdruck in unseren Briefkasten: {{ site.data.config4e.contact.street }}, {{ site.data.config4e.contact.zip }} {{ site.data.config4e.contact.town }}.
           </li>
         </ol>
-        <button type="button" class="f4e-pdf-btn" id="btn-share" hidden>PDFs teilen (z. B. per E-Mail)</button>
-        <p class="f4e-hint" id="share-hint" hidden>Tipp für Handy und Tablet: Mit „PDFs teilen“ können Sie die Dateien direkt speichern, drucken oder an eine E-Mail anhängen.</p>
+        <button type="button" class="f4e-pdf-btn" id="btn-share" hidden>PDF teilen (z. B. per E-Mail)</button>
+        <p class="f4e-hint" id="share-hint" hidden>Tipp für Handy und Tablet: Mit "PDF teilen" können Sie die Datei direkt speichern, drucken oder an eine E-Mail anhängen.</p>
         <p class="f4e-hint">Wir prüfen Ihren Antrag und melden uns per E-Mail bei Ihnen.</p>
       </div>
       <p class="f4e-foot">
-        Die PDFs werden direkt in Ihrem Browser erstellt. Ihre Eingaben werden dabei nicht übertragen.
+        Das PDF wird direkt in Ihrem Browser erstellt. Ihre Eingaben werden dabei nicht übertragen.
       </p>
     </form>
   </div>

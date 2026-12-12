@@ -1,6 +1,6 @@
 # Kontaktdetails
 contact:
-  fullName: "4E Schwertberg - erneuerbare Energie effizient einsetzen"
+  fullName: "4E Schwertberg - Erneuerbare Energie Effizient Einsetzen"
   mailInfo: "info@4e-schwertberg.at"
   mailRegister: "anmeldung@4e-schwertberg.at"
   phoneNumber: "+43 677 629 39 156"
@@ -88,9 +88,22 @@ form_buyer_seller_url:
   url: "/assets/docs/Aufnahmeantrag-Einspeiser.pdf"
   text: "Anmeldeformular Einspeiser"
   download: "4e-Aufnahmeantrag-Einspeiser.pdf"
+# Only for members changing their bank account; new applications contain the mandate.
 form_sepa:
   url: "/assets/docs/SEPA-Lastschriftmandat-template.pdf"
   text: "SEPA-Lastschriftmandat"
   download: "4e-SEPA-Lastschriftmandat.pdf"
 statuten:
   url: "/assets/docs/Vereinsstatuten_4E_Schwertberg.pdf"
+alb:
+  url: "/assets/docs/Allgemeine-Lieferbedingungen_4E_Schwertberg.pdf"
+  text: "Allgemeine Lieferbedingungen (ALB)"
+  download: "4e-Allgemeine-Lieferbedingungen.pdf"
+preisblatt:
+  url: "/assets/docs/Preisblatt_4E_Schwertberg.pdf"
+  text: "Preisblatt"
+  download: "4e-Preisblatt.pdf"
+infoblatt:
+  url: "/assets/docs/Informationsblatt_4E_Schwertberg.pdf"
+  text: "Informationsblatt"
+  download: "4e-Informationsblatt.pdf"
