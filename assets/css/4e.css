@@ -155,3 +155,27 @@ ul.checklist > li > .fa-check:first-child {
   color: #4a8f22;
 }
 /*# sourceMappingURL=style-2025-10-25-23-55-02-420_button.css.map */
+
+/* FAQ als Ziehharmonika (natives <details>, ohne JavaScript) */
+.faq-item > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  cursor: pointer;
+  list-style: none;
+}
+.faq-item > summary::-webkit-details-marker { display: none; }
+.faq-item > summary .card-title { margin: 0; }
+.faq-item > summary::after {
+  content: "";
+  flex-shrink: 0;
+  width: 0.6em;
+  height: 0.6em;
+  border-right: 2px solid #80c433;
+  border-bottom: 2px solid #80c433;
+  transform: rotate(45deg);
+  transition: transform 0.2s;
+}
+.faq-item[open] > summary::after { transform: rotate(-135deg); }
+.faq-item > summary:focus-visible { outline: 2px solid #80c433; outline-offset: -2px; }
